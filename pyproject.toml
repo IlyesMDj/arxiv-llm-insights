@@ -1,0 +1,55 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "arxiv-llm-insights"
+version = "1.0.0"
+description = "Recherche d'articles arXiv analysés par un LLM (mots-clés, synthèse, problème, solution, thème) avec tableau de bord Streamlit."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "requests>=2.31",
+    "defusedxml>=0.7",
+    "python-dotenv>=1.0",
+    "pandas>=2.0",
+    "openpyxl>=3.1",
+    "streamlit>=1.40",
+    "wordcloud>=1.9",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.6", "mypy>=1.10", "types-requests", "pandas-stubs"]
+
+[project.scripts]
+arxiv-insights = "arxiv_insights.presentation.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+addopts = "-ra"
+filterwarnings = [
+    # Avertissement interne à Streamlit (API Altair dépréciée), hors du code du projet.
+    "ignore::DeprecationWarning:streamlit.elements.vega_charts",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP", "N", "SIM", "C4", "PTH", "RUF"]
+
+[tool.mypy]
+python_version = "3.10"
+mypy_path = "src"
+packages = ["arxiv_insights"]
+strict = true
+
+[[tool.mypy.overrides]]
+module = ["wordcloud.*", "defusedxml.*", "streamlit.*"]
+ignore_missing_imports = true
