@@ -28,10 +28,10 @@ from arxiv_insights.presentation.charts import render_wordcloud_png
 REPORT_KEY = "search_report"
 MAX_RESULTS_IN_UI = 100
 MAX_AUTHORS_SHOWN = 5
-SORT_OPTIONS = {
-    "Pertinence": SortCriterion.RELEVANCE,
-    "Plus récents": SortCriterion.SUBMITTED_DATE,
-    "Dernière mise à jour": SortCriterion.LAST_UPDATED_DATE,
+SORT_LABELS = {
+    SortCriterion.RELEVANCE: "Pertinence",
+    SortCriterion.SUBMITTED_DATE: "Plus récents",
+    SortCriterion.LAST_UPDATED_DATE: "Dernière mise à jour",
 }
 
 
@@ -103,13 +103,15 @@ def _render_search_form(llm_enabled: bool) -> SearchCriteria | None:
                 [None, *range(date.today().year, FIRST_ARXIV_YEAR - 1, -1)],
                 format_func=lambda value: "Toutes" if value is None else str(value),
             )
-            sort_label = st.selectbox("Trier par", list(SORT_OPTIONS))
+            sort_by = st.selectbox(
+                "Trier par", list(SORT_LABELS), format_func=SORT_LABELS.__getitem__
+            )
             submitted = st.form_submit_button("Rechercher", type="primary")
 
     if not submitted:
         return None
     try:
-        return SearchCriteria(keywords, int(max_results), year, SORT_OPTIONS[sort_label])
+        return SearchCriteria(keywords, int(max_results), year, sort_by or SortCriterion.RELEVANCE)
     except InvalidSearchCriteriaError as error:
         st.sidebar.error(str(error))
         return None
