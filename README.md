@@ -7,7 +7,9 @@ analyse chaque article et en extrait les **mots-clés**, une **synthèse**, le *
 traité, la **solution** proposée et le **thème**. Les résultats s'affichent dans un **tableau de
 bord Streamlit** (filtres, statistiques, nuage de mots) et s'exportent en Excel ou CSV.
 
-> Projet de **Management des Systèmes d'Information (MSI)**, BUT 2 Informatique, parcours TI.
+> Projet de **Management des Systèmes d'Information (MSI)** réalisé **en collaboration avec
+> Thales**, en 2e année de BUT Informatique (passerelle), parcours Technologies de l'Information,
+> à l'**Université Sorbonne Paris Nord**.
 > Ce dépôt fusionne les trois versions du projet (`Web-Scraping-Articles-6G`, `ScrapingMSI`,
 > `SAE PYTHON`), réécrites en **Clean Architecture** selon les principes **SOLID**.
 
@@ -142,8 +144,11 @@ mypy                # typage strict
 
 La CI GitHub Actions exécute ces vérifications sur Python 3.10 à 3.13.
 
-## Équipe
+## Contexte et équipe
 
-Projet initial : **Équipe 3 – Joel, Ilyes, Razi, Vincent**.
+- Projet réalisé **en collaboration avec Thales**.
+- Formation : BUT Informatique en passerelle (2e année), parcours Technologies de l'Information,
+  **Université Sorbonne Paris Nord**.
+- Équipe 3 : Joel, Ilyes, Razi, Vincent.
 
 Thank you to arXiv for use of its open access interoperability.
