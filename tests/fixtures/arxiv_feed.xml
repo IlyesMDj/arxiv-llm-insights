@@ -1,0 +1,47 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/fixture</id>
+  <title>arXiv Query: search_query=all:6g</title>
+  <updated>2026-12-17T10:00:00Z</updated>
+  <opensearch:totalResults>3</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <opensearch:itemsPerPage>3</opensearch:itemsPerPage>
+  <entry>
+    <id>http://arxiv.org/abs/2410.10839v1</id>
+    <title>BUPTCMCC-6G-DataAI+: A generative channel dataset for 6G AI air
+  interface research</title>
+    <updated>2024-09-30T11:52:24Z</updated>
+    <link href="https://arxiv.org/abs/2410.10839v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2410.10839v1" rel="related" type="application/pdf" title="pdf"/>
+    <link href="http://dx.doi.org/10.1000/fixture.2024.1" rel="related" title="doi"/>
+    <summary>  In September 2024, a channel dataset for the
+sixth generation (6G) mobile communications was released.
+</summary>
+    <category term="cs.NI" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-09-30T11:52:24Z</published>
+    <arxiv:primary_category term="cs.NI"/>
+    <author>
+      <name>Jianhua Zhang</name>
+    </author>
+    <author>
+      <name>Tao Jiang</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/hep-th/9901001v1</id>
+    <title>An older article with a DOI element</title>
+    <updated>1999-01-04T09:00:00Z</updated>
+    <link href="https://arxiv.org/pdf/hep-th/9901001v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Résumé avec accents : élévation, ça marche.</summary>
+    <published>1999-01-04T09:00:00Z</published>
+    <arxiv:doi>10.1000/legacy.1999</arxiv:doi>
+    <author>
+      <name>Émilie Dupont</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2501.99999v1</id>
+    <summary>Entry without a title: it must be ignored.</summary>
+    <published>2025-01-01T00:00:00Z</published>
+  </entry>
+</feed>
